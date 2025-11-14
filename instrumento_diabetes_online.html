@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Instrumento de Evaluación – Plataforma sobre Diabetes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f7fb;
+      color: #222;
+    }
+    header {
+      background: #004b8d;
+      color: #fff;
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 1.35rem; }
+    header p { margin: 0.3rem 0 0; font-size: 0.9rem; }
+    main {
+      max-width: 960px;
+      margin: 1.5rem auto;
+      padding: 1rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      font-size: 1.1rem;
+      margin-top: 0;
+      color: #004b8d;
+    }
+    h3 {
+      font-size: 1rem;
+      margin-top: 1.2rem;
+      color: #333;
+    }
+    fieldset {
+      border: none;
+      margin: 0;
+      padding: 0;
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.45rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid #ccd3e4;
+      font-size: 0.95rem;
+      margin-bottom: 0.6rem;
+    }
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+    .inline-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .inline-options label {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 0;
+      font-size: 0.9rem;
+    }
+    .likert-row {
+      display: grid;
+      grid-template-columns: 2fr repeat(5, 1fr);
+      gap: 0.25rem;
+      align-items: center;
+      margin-bottom: 0.35rem;
+      font-size: 0.85rem;
+    }
+    .likert-row span.enunciado {
+      padding-right: 0.5rem;
+    }
+    .likert-header {
+      display: grid;
+      grid-template-columns: 2fr repeat(5, 1fr);
+      gap: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: bold;
+      margin-bottom: 0.25rem;
+    }
+    .likert-header span { text-align: center; }
+    .btn-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.6rem 1.4rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary {
+      background: #004b8d;
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    }
+    .btn-primary:hover { background: #005fb3; }
+    .btn-secondary {
+      background: #e3e8f5;
+      color: #222;
+    }
+    .note {
+      font-size: 0.8rem;
+      color: #666;
+      margin-top: -0.3rem;
+      margin-bottom: 0.6rem;
+    }
+    .footer-note {
+      font-size: 0.78rem;
+      color: #777;
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .status {
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+    }
+    .status.ok { color: #116b1f; }
+    .status.error { color: #b00020; }
+    @media (max-width: 640px) {
+      .likert-header,
+      .likert-row {
+        grid-template-columns: 1fr;
+      }
+      .likert-header span { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Instrumento de Evaluación – Recurso Educativo Digital sobre Diabetes</h1>
+    <p>Proyecto de grado · Ingeniería de Sistemas – UNAD</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <p>
+        Este cuestionario se aplica para valorar el conocimiento sobre diabetes y la experiencia de uso
+        del recurso educativo digital. La información se utiliza con fines académicos e investigativos,
+        garantizando la confidencialidad de los datos.
+      </p>
+    </section>
+
+    <form id="instrumento-form" class="card">
+      <h2>1. Datos generales del participante</h2>
+      <fieldset>
+        <label for="codigo_participante">Código del participante (asignado por el investigador)</label>
+        <input type="text" id="codigo_participante" name="codigo_participante" required />
+
+        <label for="edad">Edad</label>
+        <input type="number" id="edad" name="edad" min="18" max="99" />
+
+        <label>Género</label>
+        <div class="inline-options">
+          <label><input type="radio" name="genero" value="Femenino" /> Femenino</label>
+          <label><input type="radio" name="genero" value="Masculino" /> Masculino</label>
+          <label><input type="radio" name="genero" value="Otro" /> Otro</label>
+          <label><input type="radio" name="genero" value="Prefiere no responder" /> Prefiere no responder</label>
+        </div>
+
+        <label for="dispositivo">Dispositivo que utiliza para acceder a la página</label>
+        <select id="dispositivo" name="dispositivo">
+          <option value="">Seleccione una opción</option>
+          <option value="Celular">Celular</option>
+          <option value="Tableta">Tableta</option>
+          <option value="Computador de escritorio / portátil">Computador de escritorio / portátil</option>
+        </select>
+
+        <label for="momento_aplicacion">Momento de aplicación</label>
+        <select id="momento_aplicacion" name="momento_aplicacion" required>
+          <option value="">Seleccione una opción</option>
+          <option value="Pre-test">Pre-test (antes de usar la página)</option>
+          <option value="Post-test">Post-test (después de usar la página)</option>
+        </select>
+      </fieldset>
+
+      <h2>2. Conocimientos sobre diabetes</h2>
+      <p class="note">
+        Marque la opción que considere correcta según su conocimiento.
+      </p>
+
+      <fieldset>
+        <h3>P1. La diabetes es una enfermedad crónica que afecta la forma en que el cuerpo utiliza la glucosa.</h3>
+        <div class="inline-options">
+          <label><input type="radio" name="p1" value="Verdadero" required /> Verdadero</label>
+          <label><input type="radio" name="p1" value="Falso" /> Falso</label>
+          <label><input type="radio" name="p1" value="No sabe" /> No sabe</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <h3>P2. Un nivel de glucosa constantemente elevado puede generar complicaciones en:</h3>
+        <div class="inline-options">
+          <label><input type="radio" name="p2" value="Vista y riñones" required /> Vista y riñones</label>
+          <label><input type="radio" name="p2" value="Solo en los dientes" /> Solo en los dientes</label>
+          <label><input type="radio" name="p2" value="No genera complicaciones" /> No genera complicaciones</label>
+          <label><input type="radio" name="p2" value="No sabe" /> No sabe</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <h3>P3. ¿Cuál de las siguientes opciones corresponde a un hábito saludable para el manejo de la diabetes?</h3>
+        <div class="inline-options">
+          <label><input type="radio" name="p3" value="Realizar actividad física regular" required /> Realizar actividad física regular</label>
+          <label><input type="radio" name="p3" value="Consumir bebidas azucaradas todos los días" /> Consumir bebidas azucaradas todos los días</label>
+          <label><input type="radio" name="p3" value="Omitir medicamentos sin consultar al médico" /> Omitir medicamentos sin consultar al médico</label>
+          <label><input type="radio" name="p3" value="No sabe" /> No sabe</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <h3>P4. Los controles periódicos de glucosa en sangre son:</h3>
+        <div class="inline-options">
+          <label><input type="radio" name="p4" value="Importantes solo cuando hay síntomas" required /> Importantes solo cuando hay síntomas</label>
+          <label><input type="radio" name="p4" value="Parte fundamental del autocuidado" /> Parte fundamental del autocuidado</label>
+          <label><input type="radio" name="p4" value="Opcionales, no son necesarios" /> Opcionales, no son necesarios</label>
+          <label><input type="radio" name="p4" value="No sabe" /> No sabe</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <h3>P5. En caso de dudas sobre el manejo de la diabetes, la fuente de información más confiable es:</h3>
+        <div class="inline-options">
+          <label><input type="radio" name="p5" value="Profesionales de la salud" required /> Profesionales de la salud</label>
+          <label><input type="radio" name="p5" value="Redes sociales sin verificación" /> Redes sociales sin verificación</label>
+          <label><input type="radio" name="p5" value="Recomendaciones de conocidos" /> Recomendaciones de conocidos</label>
+          <label><input type="radio" name="p5" value="No sabe" /> No sabe</label>
+        </div>
+      </fieldset>
+
+      <h2>3. Autocuidado y hábitos relacionados con la diabetes</h2>
+      <p class="note">
+        Para las siguientes afirmaciones, marque una opción de 1 a 5, donde:<br />
+        1 = Muy en desacuerdo · 2 = En desacuerdo · 3 = Ni de acuerdo ni en desacuerdo · 4 = De acuerdo · 5 = Muy de acuerdo.
+      </p>
+
+      <div class="likert-header">
+        <span></span>
+        <span>1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>4</span>
+        <span>5</span>
+      </div>
+
+      <fieldset>
+        <div class="likert-row">
+          <span class="enunciado">P6. Comprende la importancia de seguir el plan de alimentación recomendado.</span>
+          <label><input type="radio" name="p6" value="1" required /></label>
+          <label><input type="radio" name="p6" value="2" /></label>
+          <label><input type="radio" name="p6" value="3" /></label>
+          <label><input type="radio" name="p6" value="4" /></label>
+          <label><input type="radio" name="p6" value="5" /></label>
+        </div>
+
+        <div class="likert-row">
+          <span class="enunciado">P7. Se siente capaz de identificar signos de alarma relacionados con la diabetes.</span>
+          <label><input type="radio" name="p7" value="1" required /></label>
+          <label><input type="radio" name="p7" value="2" /></label>
+          <label><input type="radio" name="p7" value="3" /></label>
+          <label><input type="radio" name="p7" value="4" /></label>
+          <label><input type="radio" name="p7" value="5" /></label>
+        </div>
+
+        <div class="likert-row">
+          <span class="enunciado">P8. Considera que puede organizar su rutina diaria para incluir actividad física.</span>
+          <label><input type="radio" name="p8" value="1" required /></label>
+          <label><input type="radio" name="p8" value="2" /></label>
+          <label><input type="radio" name="p8" value="3" /></label>
+          <label><input type="radio" name="p8" value="4" /></label>
+          <label><input type="radio" name="p8" value="5" /></label>
+        </div>
+
+        <div class="likert-row">
+          <span class="enunciado">P9. Siente que la información recibida le ayuda a tomar mejores decisiones sobre su salud.</span>
+          <label><input type="radio" name="p9" value="1" required /></label>
+          <label><input type="radio" name="p9" value="2" /></label>
+          <label><input type="radio" name="p9" value="3" /></label>
+          <label><input type="radio" name="p9" value="4" /></label>
+          <label><input type="radio" name="p9" value="5" /></label>
+        </div>
+
+        <div class="likert-row">
+          <span class="enunciado">P10. Confía en que puede acudir a fuentes confiables cuando tiene dudas sobre diabetes.</span>
+          <label><input type="radio" name="p10" value="1" required /></label>
+          <label><input type="radio" name="p10" value="2" /></label>
+          <label><input type="radio" name="p10" value="3" /></label>
+          <label><input type="radio" name="p10" value="4" /></label>
+          <label><input type="radio" name="p10" value="5" /></label>
+        </div>
+      </fieldset>
+
+      <h2>4. Usabilidad y percepción del recurso digital</h2>
+      <p class="note">
+        Esta sección aplica principalmente para el <strong>Post-test</strong>, después de usar la página.
+      </p>
+
+      <div class="likert-header">
+        <span></span>
+        <span>1</span>
+        <span>2</span>
+        <span>3</span>
+        <span>4</span>
+        <span>5</span>
+      </div>
+
+      <fieldset>
+        <div class="likert-row">
+          <span class="enunciado">P11. La página web es fácil de usar y navegar.</span>
+          <label><input type="radio" name="p11" value="1" /></label>
+          <label><input type="radio" name="p11" value="2" /></label>
+          <label><input type="radio" name="p11" value="3" /></label>
+          <label><input type="radio" name="p11" value="4" /></label>
+          <label><input type="radio" name="p11" value="5" /></label>
+        </div>
+
+        <div class="likert-row">
+          <span class="enunciado">P12. El tamaño de letra y el contraste facilitan la lectura del contenido.</span>
+          <label><input type="radio" name="p12" value="1" /></label>
+          <label><input type="radio" name="p12" value="2" /></label>
+          <label><input type="radio" name="p12" value="3" /></label>
+          <label><input type="radio" name="p12" value="4" /></label>
+          <label><input type="radio" name="p12" value="5" /></label>
+        </div>
+
+        <div class="likert-row">
+          <span class="enunciado">P13. La información presentada es clara y comprensible.</span>
+          <label><input type="radio" name="p13" value="1" /></label>
+          <label><input type="radio" name="p13" value="2" /></label>
+          <label><input type="radio" name="p13" value="3" /></label>
+          <label><input type="radio" name="p13" value="4" /></label>
+          <label><input type="radio" name="p13" value="5" /></label>
+        </div>
+
+        <div class="likert-row">
+          <span class="enunciado">P14. Considera que el contenido de la página le ayuda a comprender mejor la diabetes.</span>
+          <label><input type="radio" name="p14" value="1" /></label>
+          <label><input type="radio" name="p14" value="2" /></label>
+          <label><input type="radio" name="p14" value="3" /></label>
+          <label><input type="radio" name="p14" value="4" /></label>
+          <label><input type="radio" name="p14" value="5" /></label>
+        </div>
+
+        <div class="likert-row">
+          <span class="enunciado">P15. Recomendaría esta página a otras personas con diabetes o en riesgo.</span>
+          <label><input type="radio" name="p15" value="1" /></label>
+          <label><input type="radio" name="p15" value="2" /></label>
+          <label><input type="radio" name="p15" value="3" /></label>
+          <label><input type="radio" name="p15" value="4" /></label>
+          <label><input type="radio" name="p15" value="5" /></label>
+        </div>
+      </fieldset>
+
+      <h2>5. Preguntas abiertas</h2>
+      <fieldset>
+        <label for="abierta1">P16. ¿Qué fue lo más claro o útil de la información presentada?</label>
+        <textarea id="abierta1" name="abierta1"></textarea>
+
+        <label for="abierta2">P17. ¿Qué aspectos de la página web considera que se deberían mejorar?</label>
+        <textarea id="abierta2" name="abierta2"></textarea>
+
+        <label for="abierta3">P18. ¿Qué dudas o inquietudes le quedan sobre la diabetes después de usar la página?</label>
+        <textarea id="abierta3" name="abierta3"></textarea>
+      </fieldset>
+
+      <div class="btn-container">
+        <button type="submit" class="btn-primary">Enviar respuestas</button>
+        <button type="reset" class="btn-secondary" type="button">Borrar todo</button>
+      </div>
+
+      <p class="footer-note">
+        Al enviar el formulario, sus respuestas se guardarán automáticamente en una hoja de cálculo
+        de Google Sheets asociada al proyecto.
+      </p>
+      <div id="status" class="status"></div>
+    </form>
+
+    <p class="footer-note">
+      Versión 2.0 · Instrumento online – Proyecto Plataforma Tecnológica para el Cuidado de la Diabetes.
+    </p>
+  </main>
+
+  <script>
+    // Pega aquí la URL de tu Web App de Google Apps Script
+    const SCRIPT_URL = "PEGAR_AQUI_URL_DE_APPS_SCRIPT";
+
+    document.getElementById("instrumento-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const status = document.getElementById("status");
+      status.textContent = "Enviando respuestas...";
+      status.className = "status";
+
+      const form = event.target;
+      const formData = new FormData(form);
+
+      const data = {};
+      formData.forEach((value, key) => {
+        data[key] = value;
+      });
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      })
+      .then(() => {
+        status.textContent = "Respuestas enviadas correctamente.";
+        status.className = "status ok";
+        form.reset();
+      })
+      .catch((error) => {
+        console.error(error);
+        status.textContent = "Hubo un error al enviar las respuestas. Intente nuevamente.";
+        status.className = "status error";
+      });
+    });
+  </script>
+</body>
+</html>
